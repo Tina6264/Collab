@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pizza Center Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- React and Babel CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+  <!-- CSS Styling -->
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+
+    header {
+      background-color: #d32f2f;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin: 15px;
+      padding: 20px;
+      width: 300px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .order-summary {
+      max-width: 600px;
+      margin: 20px auto;
+      background: #fff3e0;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .btn {
+      background-color: #388e3c;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      margin-top: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .btn:hover {
+      background-color: #2e7d32;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pizza Center Dashboard</h1>
+  </header>
+
+  <div id="root"></div>
+
+  <!-- React Code -->
+  <script type="text/babel">
+    const pizzas = [
+      { id: 1, name: "Margherita", price: 6.99, image: "https://source.unsplash.com/300x200/?pizza,margherita" },
+      { id: 2, name: "Pepperoni", price: 8.99, image: "https://source.unsplash.com/300x200/?pizza,pepperoni" },
+      { id: 3, name: "Veggie", price: 7.49, image: "https://source.unsplash.com/300x200/?pizza,vegetarian" },
+      { id: 4, name: "BBQ Chicken", price: 9.99, image: "https://source.unsplash.com/300x200/?pizza,bbq" },
+    ];
+
+    function PizzaCard({ pizza, addToOrder }) {
+      return (
+        <div className="card">
+          <img src={pizza.image} alt={pizza.name} />
+          <h3>{pizza.name}</h3>
+          <p>Price: ${pizza.price.toFixed(2)}</p>
+          <button className="btn" onClick={() => addToOrder(pizza)}>Add to Order</button>
+        </div>
+      );
+    }
+
+    function OrderSummary({ order }) {
+      const total = order.reduce((sum, item) => sum + item.price, 0);
+
+      return (
+        <div className="order-summary">
+          <h2>Order Summary</h2>
+          {order.length === 0 ? (
+            <p>No items in order.</p>
+          ) : (
+            <ul>
+              {order.map((item, index) => (
+                <li key={index}>{item.name} - ${item.price.toFixed(2)}</li>
+              ))}
+            </ul>
+          )}
+          <h3>Total: ${total.toFixed(2)}</h3>
+        </div>
+      );
+    }
+
+    function App() {
+      const [order, setOrder] = React.useState([]);
+
+      function handleAddToOrder(pizza) {
+        setOrder([...order, pizza]);
+      }
+
+      return (
+        <div>
+          <div className="dashboard">
+            {pizzas.map(pizza => (
+              <PizzaCard key={pizza.id} pizza={pizza} addToOrder={handleAddToOrder} />
+            ))}
+          </div>
+          <OrderSummary order={order} />
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
